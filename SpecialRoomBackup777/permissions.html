@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hospital Admin | จัดการสิทธิ์ผู้ใช้งาน</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="permissions.css" />
+
+  <style>
+    /* Custom SweetAlert2 Styles */
+    .swal2-popup.swal2-edit-popup {
+      border-radius: 18px !important;
+      padding: 2.2em 2em 1.5em 2em !important;
+      background: linear-gradient(135deg, #f8fafc 80%, #e0e7ef 100%);
+      box-shadow: 0 8px 32px 0 rgba(30,41,59,0.18);
+      font-family: 'Prompt', 'Segoe UI', sans-serif;
+      max-width: 370px;
+      /* Prevent horizontal scroll */
+      overflow-x: hidden !important;
+    }
+    .swal2-popup {
+      /* Prevent horizontal scroll for all popups */
+      overflow-x: hidden !important;
+    }
+    .swal2-title {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      font-size: 1.35em !important;
+      margin-bottom: 0.7em !important;
+      letter-spacing: 0.01em;
+    }
+    .swal2-confirm-btn {
+      background: linear-gradient(90deg, #2563eb 70%, #1e40af 100%) !important;
+      color: #fff !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      font-size: 1em !important;
+      padding: 0.6em 1.5em !important;
+      border: none !important;
+      box-shadow: 0 2px 8px 0 rgba(37,99,235,0.10);
+      transition: background 0.2s;
+    }
+    .swal2-confirm-btn:hover {
+      background: linear-gradient(90deg, #1e40af 70%, #2563eb 100%) !important;
+    }
+    .swal2-cancel-btn {
+      background: #f1f5f9 !important;
+      color: #64748b !important;
+      border-radius: 8px !important;
+      font-weight: 500 !important;
+      font-size: 1em !important;
+      padding: 0.6em 1.5em !important;
+      border: none !important;
+      margin-left: 0.5em !important;
+      transition: background 0.2s;
+    }
+    .swal2-cancel-btn:hover {
+      background: #e2e8f0 !important;
+      color: #334155 !important;
+    }
+    .swal2-select, .swal2-input {
+      border-radius: 7px !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 0.5em 0.8em !important;
+      font-size: 1em !important;
+      margin-bottom: 0.7em !important;
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      box-shadow: none !important;
+    }
+    .swal2-html-container label {
+      color: #334155;
+      font-size: 0.98em;
+      margin-bottom: 2px;
+      display: block;
+    }
+    .swal2-html-container strong {
+      color: #2563eb;
+    }
+    .swal2-icon {
+      margin-top: 0.5em !important;
+    }
+  </style>
+
+  <script>
+    // สคริปต์ตรวจสอบสิทธิ์แบบด่วน (Admin Only)
+    (async function enforceAdminOnly() {
+      try {
+        const resp = await fetch('get_user_info.php', { credentials: 'same-origin' });
+        const j = await resp.json().catch(()=>null);
+        if (j && j.timed_out) {
+          await Swal.fire({ icon: 'warning', title: 'เซสชันหมดอายุ', text: 'กรุณาเข้าสู่ระบบใหม่', confirmButtonText: 'ตกลง' });
+          location.href = 'login.html';
+          return;
+        }
+        if (!j || !j.success || (j.role || '').toLowerCase() !== 'super_admin') {
+          await Swal.fire({ icon: 'error', title: 'สิทธิ์ไม่เพียงพอ', text: 'คุณไม่มีสิทธิ์เข้าถึงหน้านี้', confirmButtonText: 'ตกลง' });
+          location.href = 'login.html';
+          return;
+        }
+      } catch (e) {
+        location.href = 'login.html';
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- NEW: shared top navigation -->
+  <nav class="top-menu" aria-label="เมนูหลัก">
+    <div class="inner">
+      <a class="tab" href="register_step2.html">หน้าจองเตียง</a>
+      <a class="tab" href="Make a reservation.html">จัดการคิว</a>
+      <a class="tab" href="Cancellation history.html">ประวัติการยกเลิกนัดและสิ้นสุดการรักษา</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+    <header class="hero">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div class="hero-title">
+          <div class="h1">จัดการสิทธิ์ผู้ใช้งาน</div>
+          <div class="sub">Executive Dashboard • User Role Assignment</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="user-pill">
+          <i class="fa-solid fa-circle-user"></i>
+          <span id="localUserDisplay">กำลังโหลด...</span>
+        </div>
+        <button class="btn btn-ghost" id="refreshBtn" title="รีเฟรชข้อมูล" style="color:white; border-color:rgba(255,255,255,0.3)">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+        <button class="btn btn-primary" id="gotoPermissionsBtn" style="background: #ef4444;">
+          <i class="fa-solid fa-power-off"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-info">
+          <div class="num" id="statTotal">0</div>
+          <div class="lbl">ผู้ใช้งานทั้งหมด</div>
+        </div>
+      </div>
+      <div class="stat-card admin">
+        <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="stat-info">
+          <div class="num" id="statAdmin">0</div>
+          <div class="lbl">Admin</div>
+        </div>
+      </div>
+      <div class="stat-card staff">
+        <div class="stat-icon"><i class="fa-solid fa-user-nurse"></i></div>
+        <div class="stat-info">
+          <div class="num" id="statStaff">0</div>
+          <div class="lbl">Staff / เจ้าหน้าที่</div>
+        </div>
+      </div>
+      <div class="stat-card super">
+        <div class="stat-icon"><i class="fa-solid fa-crown"></i></div>
+        <div class="stat-info">
+          <div class="num" id="statSuper">0</div>
+          <div class="lbl">Super Admin</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">รายชื่อผู้ใช้งานและสิทธิ์</div>
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="searchInput" placeholder="ค้นหาชื่อ หรือ สิทธิ์..." autocomplete="off" />
+            </div>
+            <select id="roleFilter">
+              <option value="">ทั้งหมด</option>
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+              <option value="super_admin">Super Admin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="mapTable">
+            <thead>
+              <tr>
+                <th style="width:60px">#</th>
+                <th>ชื่อผู้ใช้งาน</th>
+                <th>บทบาท (Role)</th>
+                <th style="text-align:right">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4" style="text-align:center; padding:2rem; color:#94a3b8;">กำลังดึงข้อมูล...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">เพิ่ม / แก้ไขสิทธิ์</div>
+          </div>
+          <form id="mapForm" class="form-group">
+            <label class="form-label">ชื่อเข้าระบบ (Login Name)</label>
+            <div style="position:relative">
+              <input type="text" id="loginname" class="form-input" required placeholder="เช่น Somchai_k" autocomplete="off" />
+              <div id="loginSuggestion" style="position:absolute;top:100%;left:0;width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:7px;box-shadow:0 2px 8px 0 rgba(30,41,59,0.08);z-index:10;display:none;max-height:180px;overflow-y:auto;font-size:0.98em;"></div>
+              <div id="loginPreview" style="font-size:0.98em;color:#2563eb;margin-top:4px;min-height:22px;display:flex;align-items:center;gap:6px;"></div>
+            </div>
+
+            <label class="form-label">ระดับสิทธิ์ (Role)</label>
+            <select id="role" class="form-input">
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+              <option value="super_admin">Super Admin</option>
+            </select>
+
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-primary" type="submit" style="flex:1">
+                <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
+              </button>
+              <button class="btn btn-ghost" type="button" id="clearBtn">
+                <i class="fa-solid fa-eraser"></i>
+              </button>
+            </div>
+
+            <div class="note-box">
+              <div style="font-weight:700; color:#92400e; margin-bottom:5px;">
+                <i class="fa-solid fa-circle-info"></i> ข้อควรระวัง
+              </div>
+              <ul style="font-size:0.85rem; padding-left:1.2rem; color:#92400e;">
+                <li>การเปลี่ยนสิทธิ์จะมีผลทันทีในการเข้าสู่ระบบครั้งถัดไป</li>
+                <li>ควรให้สิทธิ์ตามความจำเป็น (Least Privilege)</li>
+              </ul>
+            </div>
+          </form>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    /* Logic ยังคงเดิมตามระบบของคุณ แต่ปรับการแสดงผล (DOM) ให้เข้ากับ UI ใหม่ */
+    const API = "permissions_process.php";
+    const $ = (q) => document.querySelector(q);
+    let allRows = [];
+    let hosxpRows = [];
+
+    // Fetch all HOSxP users for auto-complete
+    async function loadHosxpAll() {
+      const j = await fetch(`${API}?action=hosxp_all`).then(r => r.json()).catch(()=>({}));
+      hosxpRows = j.success ? (j.data || []) : [];
+    }
+
+    // ฟังก์ชันช่วยแสดงผล Tag Role
+    function getRoleTag(role) {
+      const r = (role || 'staff').toLowerCase();
+      const icons = { staff: 'fa-user-nurse', admin: 'fa-user-shield', super_admin: 'fa-crown' };
+      return `<span class="tag ${r}"><i class="fa-solid ${icons[r] || 'fa-user'}"></i> ${r}</span>`;
+    }
+
+    async function loadStats() {
+      const j = await fetch(`${API}?action=stats`).then(r => r.json()).catch(()=>({}));
+      if (j.success) {
+        const d = j.data || {};
+        $("#statTotal").textContent = d.total || 0;
+        $("#statAdmin").textContent = d.admin || 0;
+        $("#statStaff").textContent = d.staff || 0;
+        $("#statSuper").textContent = d.super_admin || 0;
+      }
+    }
+
+    async function loadList() {
+      const tbody = $("#mapTable tbody");
+      const j = await fetch(`${API}?action=list`).then(r => r.json()).catch(()=>({}));
+      if (j.success) {
+        allRows = j.data || [];
+        renderTable();
+      }
+    }
+
+    function renderTable() {
+      const tbody = $("#mapTable tbody");
+      const search = $("#searchInput").value.toLowerCase();
+      const filter = $("#roleFilter").value.toLowerCase();
+
+      const filtered = allRows.filter(r => {
+        const matchesSearch =
+          (r.loginname || '').toLowerCase().includes(search) ||
+          (r.name || r.fullname || '').toLowerCase().includes(search);
+        const matchesFilter = filter === '' || (r.role || '').toLowerCase() === filter;
+        return matchesSearch && matchesFilter;
+      });
+
+      // Pagination config
+      const pageSize = 10;
+      let page = parseInt(sessionStorage.getItem("perm_page") || "1", 10);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (page > totalPages) page = totalPages;
+      if (page < 1) page = 1;
+      sessionStorage.setItem("perm_page", page);
+
+      const startIdx = (page - 1) * pageSize;
+      const endIdx = startIdx + pageSize;
+      const pageRows = filtered.slice(startIdx, endIdx);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:2rem; color:#94a3b8;">ไม่พบข้อมูล</td></tr>`;
+        $("#tableFooter")?.remove();
+        return;
+      }
+
+      let html = "";
+      pageRows.forEach((r, i) => {
+        const globalIdx = startIdx + i + 1;
+        html += `
+          <tr>
+            <td>${globalIdx}</td>
+            <td>
+              <div><strong>loginname:</strong> ${r.loginname || '-'}</div>
+              <div><strong>name:</strong> ${r.name || r.fullname || '-'}</div>
+            </td>
+            <td>${getRoleTag(r.role)}</td>
+            <td style="text-align:right">
+              <button class="btn-mini editBtn" onclick="handleEdit('${r.loginname}')"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn-mini danger delBtn" onclick="handleDelete('${r.loginname}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `;
+        // Ruler line every 10 rows (except last)
+        if ((globalIdx % 10 === 0) && (globalIdx !== filtered.length)) {
+          html += `
+            <tr class="ruler-row">
+              <td colspan="4" style="padding:0;">
+                </div>
+          `;
+        }
+      });
+
+      tbody.innerHTML = html;
+
+      // Table footer for pagination and summary
+      let footer = document.getElementById("tableFooter");
+      if (!footer) {
+        footer = document.createElement("div");
+        footer.id = "tableFooter";
+        footer.style = "margin: 12px 0 0 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.98em;";
+        $("#mapTable").parentNode.appendChild(footer);
+      }
+      footer.innerHTML = `
+        <div>
+          <span>ทั้งหมด <b>${filtered.length}</b> รายการ</span>
+          <span style="margin-left:1em;">หน้า <b>${page}</b> / <b>${totalPages}</b></span>
+        </div>
+        <div>
+          <button class="btn-mini" onclick="gotoPage(1)" ${page===1?'disabled':''}>&laquo;</button>
+          <button class="btn-mini" onclick="gotoPage(${page-1})" ${page===1?'disabled':''}>&lsaquo;</button>
+          <button class="btn-mini" onclick="gotoPage(${page+1})" ${page===totalPages?'disabled':''}>&rsaquo;</button>
+          <button class="btn-mini" onclick="gotoPage(${totalPages})" ${page===totalPages?'disabled':''}>&raquo;</button>
+        </div>
+      `;
+    }
+    window.gotoPage = function(page) {
+      sessionStorage.setItem("perm_page", page);
+      renderTable();
+    };
+
+    window.handleEdit = async (login) => {
+      const row = allRows.find(r => r.loginname === login);
+      const name = row && (row.name || row.fullname) ? (row.name || row.fullname) : '';
+      const role = row && row.role ? row.role : 'staff';
+
+      const { value: formValues } = await Swal.fire({
+        title: 'แก้ไขสิทธิ์ผู้ใช้งาน',
+        html:
+          `<div style='text-align:left;margin-bottom:10px;'>` +
+            `<label style='font-weight:700;'>loginname</label>` +
+            `<div style='font-size:1.05em;font-weight:700;color:#2563eb;margin-bottom:4px;'>${login || '-'}</div>` +
+            `<label style='font-weight:700;'>name</label>` +
+            `<div style='font-size:1.05em;font-weight:700;color:#0b2743;margin-bottom:8px;'>${name || '-'}</div>` +
+            `<label style='font-weight:700;'>Role</label>` +
+            `<select id='swal-role' class='swal2-select' style='width:100%;margin-bottom:10px;'>` +
+              `<option value='staff' ${role==='staff'?'selected':''}>Staff</option>` +
+              `<option value='admin' ${role==='admin'?'selected':''}>Admin</option>` +
+              `<option value='super_admin' ${role==='super_admin'?'selected':''}>Super Admin</option>` +
+            `</select>` +
+          `</div>`,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-solid fa-floppy-disk"></i> อัปเดตสิทธิ์',
+        cancelButtonText: '<i class="fa-solid fa-xmark"></i> ยกเลิก',
+        focusConfirm: false,
+        customClass: {
+          popup: 'swal2-edit-popup',
+          confirmButton: 'swal2-confirm-btn',
+          cancelButton: 'swal2-cancel-btn'
+        },
+        preConfirm: () => {
+          const roleVal = document.getElementById('swal-role').value;
+          return { loginname: login, role: roleVal };
+        }
+      });
+
+      if (formValues) {
+        const fd = new FormData();
+        fd.append('loginname', formValues.loginname);
+        fd.append('role', formValues.role);
+        const res = await fetch(`${API}?action=save`, { method: 'POST', body: fd }).then(r => r.json());
+        if (res.success) { Swal.fire('สำเร็จ', 'อัปเดตสิทธิ์แล้ว', 'success'); reloadAll(); }
+      }
+    };
+
+    window.handleDelete = async (login) => {
+      const confirm = await Swal.fire({ title: 'ยืนยันการลบ?', text: `ลบสิทธิ์ของ ${login} หรือไม่?`, icon: 'warning', showCancelButton: true });
+      if (confirm.isConfirmed) {
+        const fd = new FormData();
+        fd.append('loginname', login);
+        const res = await fetch(`${API}?action=delete`, { method: 'POST', body: fd }).then(r => r.json());
+        if (res.success) { Swal.fire('ลบแล้ว', '', 'success'); reloadAll(); }
+      }
+    };
+
+    async function reloadAll() {
+      await Promise.all([loadStats(), loadList()]);
+    }
+
+    // Event Listeners
+    $("#mapForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      fd.append('loginname', $("#loginname").value);
+      fd.append('role', $("#role").value);
+      const res = await fetch(`${API}?action=save`, { method: 'POST', body: fd }).then(r => r.json());
+      if (res.success) {
+        Swal.fire('สำเร็จ', 'บันทึกข้อมูลแล้ว', 'success');
+        e.target.reset();
+        reloadAll();
+        $("#loginPreview").innerHTML = '';
+        $("#loginSuggestion").style.display = 'none';
+      }
+    };
+
+    $("#searchInput").oninput = renderTable;
+    $("#roleFilter").onchange = renderTable;
+    $("#refreshBtn").onclick = reloadAll;
+    $("#clearBtn").onclick = () => { $("#mapForm").reset(); $("#loginPreview").innerHTML = ''; $("#loginSuggestion").style.display = 'none'; };
+
+    // Auto-complete suggestion for loginname (uses hosxpRows)
+    $("#loginname").oninput = function() {
+      const val = this.value.trim().toLowerCase();
+      let found = null;
+      const preview = $("#loginPreview");
+      const suggestion = $("#loginSuggestion");
+      // Preview name from HOSxP
+      if (val.length > 0) {
+        found = hosxpRows.find(r => (r.loginname || '').toLowerCase() === val);
+        if (found) {
+          preview.innerHTML = `<i class='fa-solid fa-circle-check' style='color:#22c55e'></i> <span style='color:#0b2743'>${found.name || '-'}</span>`;
+        } else {
+          preview.innerHTML = `<i class='fa-solid fa-circle-xmark' style='color:#ef4444'></i> <span style='color:#64748b'>ไม่พบข้อมูล</span>`;
+        }
+        // Suggestion dropdown from HOSxP
+        const matches = hosxpRows.filter(r => (r.loginname || '').toLowerCase().includes(val)).slice(0,8);
+        if (matches.length > 0) {
+          suggestion.innerHTML = matches.map(r => `<div class='login-suggest-item' style='padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;' data-login='${r.loginname}'><i class='fa-solid fa-user'></i> <span>${r.loginname}</span> <span style='color:#2563eb;font-size:0.95em;'>${r.name || ''}</span></div>`).join('');
+          suggestion.style.display = 'block';
+        } else {
+          suggestion.innerHTML = `<div style='padding:6px 12px;color:#64748b;'>ไม่พบชื่อเข้าระบบ</div>`;
+          suggestion.style.display = 'block';
+        }
+      } else {
+        preview.innerHTML = '';
+        suggestion.style.display = 'none';
+      }
+    };
+
+    // Click suggestion to fill loginname
+    $("#loginSuggestion").onclick = function(e) {
+      const item = e.target.closest('.login-suggest-item');
+      if (item) {
+        $("#loginname").value = item.dataset.login;
+        $("#loginname").dispatchEvent(new Event('input'));
+        this.style.display = 'none';
+      }
+    };
+
+    // Hide suggestion on blur
+    $("#loginname").onblur = function() {
+      setTimeout(()=>{$("#loginSuggestion").style.display = 'none';}, 150);
+    };
+
+    // Logout
+    $("#gotoPermissionsBtn").onclick = async () => {
+      const ok = await Swal.fire({
+        title: 'ออกจากระบบ',
+        text: 'คุณต้องการออกจากระบบใช่หรือไม่?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-solid fa-power-off"></i> ออกจากระบบ',
+        cancelButtonText: '<i class="fa-solid fa-xmark"></i> ยกเลิก',
+        customClass: {
+          confirmButton: 'swal2-confirm-btn',
+          cancelButton: 'swal2-cancel-btn'
+        }
+      });
+      if (ok.isConfirmed) {
+        await fetch('logout.php', { method: 'POST' });
+        sessionStorage.clear();
+        location.href = 'login.html';
+      }
+    };
+
+    // Initial Load
+    reloadAll();
+    loadHosxpAll();
+
+    // Show User Name from Session
+    (async function() {
+      const res = await fetch('get_user_info.php').then(r => r.json()).catch(()=>({}));
+      if (res.success) $("#localUserDisplay").textContent = res.fullname || res.role;
+    })();
+  </script>
+</body>
+</html>

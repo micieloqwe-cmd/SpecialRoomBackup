@@ -1,88 +1,129 @@
-# Hospital Bed Management System
+Hospital Bed Management System
 
-A web-based hospital bed management and special room booking system developed to improve the efficiency of hospital bed administration at Kumphawapi Hospital.
+ระบบจัดการเตียงผู้ป่วยและการจองห้องพิเศษของโรงพยาบาลแบบ Web Application
+พัฒนาขึ้นเพื่อช่วยเพิ่มประสิทธิภาพในการบริหารจัดการเตียงผู้ป่วยของ โรงพยาบาลกุมภวาปี
 
-## Project Overview
+ภาพรวมของระบบ (Project Overview)
 
-This system allows patients, relatives, and hospital staff to manage and monitor the booking of special rooms within the hospital.
+ระบบนี้ถูกพัฒนาขึ้นเพื่อให้ ผู้ป่วย ญาติผู้ป่วย และเจ้าหน้าที่โรงพยาบาล
+สามารถตรวจสอบข้อมูลผู้ป่วย และทำการจองห้องพิเศษภายในโรงพยาบาลได้ผ่านระบบออนไลน์
 
-The system helps reduce manual processes and allows staff to verify patient information and manage bed availability efficiently.
+ระบบช่วยลดขั้นตอนการทำงานแบบเอกสาร (Manual Process)
+และช่วยให้เจ้าหน้าที่สามารถตรวจสอบข้อมูลผู้ป่วยและสถานะเตียงได้อย่างมีประสิทธิภาพมากขึ้น
 
-## Features
+ความสามารถของระบบ (Features)
+สำหรับผู้ป่วย / ญาติผู้ป่วย
 
-### Patient / Relative Access
-- Enter Patient ID (HN) – 9 digits
-- Enter registered phone number – 10 digits
-- Check patient information
-- Request booking for a special room
+กรอกเลขประจำตัวผู้ป่วย (HN) จำนวน 9 หลัก
 
-### Staff / Nurse Access
-- Secure login system
-- Verify patient data
-- Manage bed and room availability
-- Check booking requests
+กรอกเบอร์โทรศัพท์ที่ลงทะเบียนไว้ จำนวน 10 หลัก
 
-## User Roles
+ตรวจสอบข้อมูลผู้ป่วย
 
-The system supports multiple access levels:
+ส่งคำขอจองห้องพิเศษ
 
-### Super Admin
-- Full system control
-- Manage users and system configuration
+สำหรับเจ้าหน้าที่ / พยาบาล
 
-### Admin
-- Manage patient data
-- Manage bookings
-- System monitoring
+ระบบเข้าสู่ระบบ (Login) ที่ปลอดภัย
 
-### Staff
-- Check patient information
-- Manage bed availability
-- Handle booking requests
+ตรวจสอบข้อมูลผู้ป่วย
 
-## Booking Process
+จัดการสถานะเตียงและห้องพัก
 
-1. Patient enters HN and phone number
-2. System verifies patient data
-3. Patient submits special room booking request
-4. Staff reviews room availability
-5. System confirms booking status
+ตรวจสอบและจัดการคำขอจองห้องพิเศษ
 
-## Patient Verification
+ระดับผู้ใช้งานระบบ (User Roles)
 
-The system verifies patient identity using:
+ระบบรองรับการใช้งานหลายระดับ ดังนี้
 
-- Patient ID (HN)
-- Registered phone number
+Super Admin
 
-If the data matches the database, the system will display patient information and booking options.
+ควบคุมระบบทั้งหมด
 
-## Technology Stack
+จัดการผู้ใช้งานระบบ
 
-Frontend:
-- HTML
-- CSS
-- JavaScript
+ตั้งค่าระบบ
 
-Backend:
-- PHP
+Admin
 
-Database:
-- MySQL
+จัดการข้อมูลผู้ป่วย
 
-## Purpose of the Project
+จัดการการจองห้อง
 
-This project was developed to:
+ตรวจสอบการทำงานของระบบ
 
-- Improve hospital bed management efficiency
-- Reduce manual administrative workload
-- Provide a faster booking process for special rooms
-- Improve hospital service quality
+Staff
 
-## Author
+ตรวจสอบข้อมูลผู้ป่วย
+
+จัดการสถานะเตียง
+
+ดำเนินการคำขอจองห้อง
+
+ขั้นตอนการจองห้อง (Booking Process)
+
+ผู้ป่วยกรอกเลข HN และเบอร์โทรศัพท์
+
+ระบบตรวจสอบข้อมูลผู้ป่วย
+
+ผู้ป่วยส่งคำขอจองห้องพิเศษ
+
+เจ้าหน้าที่ตรวจสอบสถานะห้องว่าง
+
+ระบบแสดงผลสถานะการจอง
+
+การยืนยันตัวตนผู้ป่วย (Patient Verification)
+
+ระบบจะทำการตรวจสอบข้อมูลผู้ป่วยจาก
+
+เลขประจำตัวผู้ป่วย (HN)
+
+เบอร์โทรศัพท์ที่ลงทะเบียนไว้
+
+หากข้อมูลตรงกับฐานข้อมูล ระบบจะแสดงข้อมูลผู้ป่วยและตัวเลือกสำหรับการจองห้องพิเศษ
+
+เทคโนโลยีที่ใช้ (Technology Stack)
+
+Frontend
+
+HTML
+
+CSS
+
+JavaScript
+
+Backend
+
+PHP
+
+Database
+
+MySQL
+
+วัตถุประสงค์ของโครงการ (Purpose of the Project)
+
+โครงการนี้ถูกพัฒนาขึ้นเพื่อ
+
+เพิ่มประสิทธิภาพการจัดการเตียงผู้ป่วยของโรงพยาบาล
+
+ลดภาระงานด้านเอกสารของเจ้าหน้าที่
+
+ทำให้กระบวนการจองห้องพิเศษรวดเร็วขึ้น
+
+ยกระดับคุณภาพการให้บริการของโรงพยาบาล
+
+ผู้พัฒนา
 
 Peeraphong Tepprasit
 
-Kasetsart University  
-Faculty of Computer Science
+นักศึกษาสาขาวิทยาการคอมพิวเตอร์
+มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร
 
+<img width="904" height="937" alt="Screenshot 2026-02-27 100801" src="https://github.com/user-attachments/assets/754aef1b-ab93-48e6-9a3b-6132e4d070cd" />
+<img width="865" height="885" alt="Screenshot 2026-02-27 100747" src="https://github.com/user-attachments/assets/4f3762b8-a7de-4b7e-996d-4fd061d10a83" />
+<img width="821" height="935" alt="Screenshot 2026-02-27 100432" src="https://github.com/user-attachments/assets/4e89a5f7-99d1-41ed-87cc-df39dea51f0a" />
+<img width="896" height="944" alt="Screenshot 2026-02-26 153856" src="https://github.com/user-attachments/assets/5940b405-61b7-4702-9e15-a2a20562dcc1" />
+<img width="1919" height="971" alt="Screenshot 2026-02-26 150436" src="https://github.com/user-attachments/assets/347dd034-d502-458f-808e-7d8a32c771e7" />
+<img width="989" height="900" alt="Screenshot 2026-02-26 150040" src="https://github.com/user-attachments/assets/664b1cd7-c08c-477f-b295-85797bbaa1e2" />
+<img width="1909" height="985" alt="Screenshot 2026-03-02 115315" src="https://github.com/user-attachments/assets/536cd70e-315e-47ac-82ee-8766cdcde545" />
+<img width="689" height="961" alt="Screenshot 2026-02-27 113111" src="https://github.com/user-attachments/assets/990f7b4b-0158-49b4-9e7c-ae0f61db0def" />

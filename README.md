@@ -1,99 +1,74 @@
-# ระบบบริหารจัดการเตียงผู้ป่วย (Hospital Bed Management System)
+# 🏥 Hospital Bed Management System (HBMS)
+> **ระบบบริหารจัดการเตียงผู้ป่วยและการจองห้องพิเศษออนไลน์** > พัฒนาขึ้นเพื่อเพิ่มประสิทธิภาพและยกระดับการให้บริการของ **โรงพยาบาลกุมภวาปี**
 
-ระบบบริหารจัดการเตียงผู้ป่วยและการจองห้องพิเศษผ่านเว็บไซต์ พัฒนาขึ้นเพื่อเพิ่มประสิทธิภาพในการจัดการเตียงผู้ป่วยของโรงพยาบาลกุมภวาปี
+<p align="center">
+  <img src="https://img.shields.io/badge/HOSPITAL-KUMPHAWAPI-blue?style=for-the-badge&logo=health-base&logoColor=white"/>
+  <img src="https://img.shields.io/badge/STATUS-READY-success?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/STACK-PHP_|_MySQL_|_JS-8892BF?style=for-the-badge&logo=php&logoColor=white"/>
+</p>
 
-## ภาพรวมของโครงการ
+---
 
-ระบบนี้ช่วยให้ผู้ป่วย ญาติผู้ป่วย และบุคลากรทางการแพทย์ สามารถจัดการและติดตามการจองห้องพิเศษภายในโรงพยาบาลได้อย่างสะดวก
+## 🌟 Overview
+HBMS ออกแบบมาเพื่อลดความซับซ้อนในการจัดการเตียงและห้องพักพิเศษ เปลี่ยนกระบวนการทำงานแบบเอกสาร (Manual) สู่ระบบดิจิทัลที่แม่นยำ ช่วยให้บุคลากรทางการแพทย์ทำงานได้รวดเร็วขึ้น และมอบความสะดวกสบายสูงสุดแก่ผู้ป่วยและญาติ
 
-ระบบช่วยลดขั้นตอนการทำงานแบบเอกสาร (Manual) และช่วยให้เจ้าหน้าที่สามารถตรวจสอบข้อมูลผู้ป่วย รวมถึงบริหารจัดการสถานะเตียงได้อย่างมีประสิทธิภาพ
+---
 
-## ความสามารถของระบบ (Features)
+## 📱 User Interface (Demo)
+สัมผัสประสบการณ์การใช้งานจริงผ่านส่วนหน้าจอหลักของระบบ
 
-### สำหรับผู้ป่วย / ญาติผู้ป่วย
-- กรอกหมายเลขผู้ป่วย (HN) จำนวน 9 หลัก
-- กรอกหมายเลขโทรศัพท์ที่ลงทะเบียนไว้ จำนวน 10 หลัก
-- ตรวจสอบข้อมูลผู้ป่วย
-- ส่งคำขอจองห้องพิเศษ
+### 🏥 ส่วนของผู้ป่วยและญาติ (Patient Portal)
+| **Identity Verification** | **Booking Request** | **Status Tracking** |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/8ee8c9a6-5750-4f59-a9ff-39fb0215ec27" width="100%"/> | <img src="https://github.com/user-attachments/assets/2e6ae6e0-c2d1-400b-aba1-aa8fa1897b2b" width="100%"/> | <img src="https://github.com/user-attachments/assets/17ab8cd6-b12f-4a93-9d09-e7335e8cc54c" width="100%"/> |
+| *ตรวจสอบสิทธิ์ด้วย HN 9 หลัก* | *ส่งคำขอจองห้องพิเศษ* | *ติดตามสถานะแบบ Real-time* |
 
-### สำหรับเจ้าหน้าที่ / พยาบาล
-- ระบบเข้าสู่ระบบ (Login) อย่างปลอดภัย
-- ตรวจสอบข้อมูลผู้ป่วย
-- จัดการสถานะเตียงและห้องพัก
-- ตรวจสอบรายการจองห้องพิเศษ
+<br>
 
-## ระดับผู้ใช้งาน (User Roles)
+### 👨‍⚕️ ส่วนของเจ้าหน้าที่ (Management Console)
+| **Admin Dashboard** | **Patient Records** | **Bed Management** |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/52359609-3f17-4739-ae4d-841515665d3e" width="100%"/> | <img src="https://github.com/user-attachments/assets/ae01dd2c-89fd-4ca6-9064-c4ae988462d4" width="100%"/> | <img src="https://github.com/user-attachments/assets/88a4893e-7511-4def-8664-e6354fd5ce42" width="100%"/> |
+| *ภาพรวมสถิติทั้งระบบ* | *จัดการข้อมูลและประวัติผู้ป่วย* | *สถานะห้องพักและการจอง* |
 
-ระบบรองรับการใช้งานหลายระดับ ดังนี้
+---
 
-### Super Admin
-- ควบคุมระบบทั้งหมด
-- จัดการผู้ใช้งานและตั้งค่าระบบ
+## ⚡ Key Capabilities (ฟีเจอร์เด่น)
 
-### Admin
-- จัดการข้อมูลผู้ป่วย
-- จัดการการจอง
-- ตรวจสอบการทำงานของระบบ
+### 👤 For Patients & Relatives
+- **Smart Validation:** ระบบตรวจสอบสิทธิ์ด้วย HN และเบอร์โทรศัพท์ที่ลงทะเบียนไว้
+- **Easy Booking:** ส่งคำขอจองห้องพิเศษได้ง่ายๆ ผ่านสมาร์ทโฟน
+- **Transparency:** ทราบลำดับการจองและสถานะการดำเนินการได้ทันที
 
-### Staff (เจ้าหน้าที่)
-- ตรวจสอบข้อมูลผู้ป่วย
-- จัดการสถานะเตียง
-- ดำเนินการตามรายการจอง
+### 👩‍⚕️ For Staff & Admin
+- **Role-Based Access Control (RBAC):** แยกสิทธิ์การใช้งาน (Super Admin, Admin, Staff)
+- **Bed Inventory Tracking:** ระบบติดตามห้องว่างและสถานะเตียงแบบ Real-time
+- **Request Processing:** ระบบคัดกรองและอนุมัติการจองที่มีประสิทธิภาพ
+- **Paperless Workflow:** ลดภาระการใช้กระดาษและการบันทึกข้อมูลที่ซ้ำซ้อน
 
-## ขั้นตอนการจองห้องพิเศษ
+---
 
-1. ผู้ป่วยกรอกหมายเลข HN และหมายเลขโทรศัพท์
-2. ระบบตรวจสอบข้อมูลผู้ป่วย
-3. ผู้ป่วยส่งคำขอจองห้องพิเศษ
-4. เจ้าหน้าที่ตรวจสอบสถานะห้องว่าง
-5. ระบบยืนยันสถานะการจอง
+## 🛠️ Technology Stack
+* **Frontend:** HTML5, CSS3, Modern JavaScript (UI ออกแบบมาให้ Clean & Minimal)
+* **Backend:** PHP (จัดการ Logic ฝั่งเซิร์ฟเวอร์)
+* **Database:** MySQL (ออกแบบ Relational Schema สำหรับข้อมูลโรงพยาบาล)
 
-## การยืนยันตัวตนของผู้ป่วย
+---
 
-ระบบจะตรวจสอบตัวตนผู้ป่วยโดยใช้ข้อมูลดังนี้
+## 🎯 Project Objectives
+1.  **Efficiency:** เพิ่มความรวดเร็วในการจัดสรรเตียงผู้ป่วย
+2.  **Accuracy:** ลดข้อผิดพลาดจากการบันทึกข้อมูลด้วยลายมือ
+3.  **Modernization:** พัฒนาโครงสร้างพื้นฐานดิจิทัลให้แก่โรงพยาบาลกุมภวาปี
+4.  **Accessibility:** ผู้ป่วยสามารถเข้าถึงบริการจองห้องได้จากทุกที่ทุกเวลา
 
-- หมายเลขผู้ป่วย (HN)
-- หมายเลขโทรศัพท์ที่ลงทะเบียน
+---
 
-หากข้อมูลตรงกับฐานข้อมูล ระบบจะแสดงข้อมูลผู้ป่วยและตัวเลือกการจองห้องพิเศษ
+## 👨‍💻 Developer
+**Peeraphong Tepprasit** Kasetsart University | Faculty of Computer Science  
 
-## เทคโนโลยีที่ใช้ (Technology Stack)
+---
 
-Frontend
-- HTML
-- CSS
-- JavaScript
-
-Backend
-- PHP
-
-Database
-- MySQL
-
-## วัตถุประสงค์ของโครงการ
-
-โครงการนี้พัฒนาขึ้นเพื่อ
-
-- เพิ่มประสิทธิภาพในการบริหารจัดการเตียงผู้ป่วย
-- ลดภาระงานด้านเอกสารของเจ้าหน้าที่
-- เพิ่มความรวดเร็วในการจองห้องพิเศษ
-- พัฒนาคุณภาพการให้บริการของโรงพยาบาล
-
-## ผู้พัฒนา
-
-Peeraphong Tepprasit
-
-มหาวิทยาลัยเกษตรศาสตร์  
-คณะวิทยาการคอมพิวเตอร์
-## Demo ระบบ
-
-<img width="989" height="900" alt="Screenshot 2026-02-26 150040" src="https://github.com/user-attachments/assets/8ee8c9a6-5750-4f59-a9ff-39fb0215ec27" />
-<img width="1919" height="971" alt="Screenshot 2026-02-26 150436" src="https://github.com/user-attachments/assets/52359609-3f17-4739-ae4d-841515665d3e" />
-<img width="1072" height="964" alt="Screenshot 2026-02-03 155024" src="https://github.com/user-attachments/assets/e6d3eb56-3640-4310-aa1c-39c3877ad34f" />
-<img width="1919" height="971" alt="Screenshot 2026-02-26 150436" src="https://github.com/user-attachments/assets/4fbb1af4-330d-42e6-9ead-f80c5d2ca4a5" />
-<img width="896" height="944" alt="Screenshot 2026-02-26 153856" src="https://github.com/user-attachments/assets/2e6ae6e0-c2d1-400b-aba1-aa8fa1897b2b" />
-<img width="865" height="885" alt="Screenshot 2026-02-27 100747" src="https://github.com/user-attachments/assets/17ab8cd6-b12f-4a93-9d09-e7335e8cc54c" />
-<img width="904" height="937" alt="Screenshot 2026-02-27 100801" src="https://github.com/user-attachments/assets/ae01dd2c-89fd-4ca6-9064-c4ae988462d4" />
-<img width="821" height="935" alt="Screenshot 2026-02-27 100432" src="https://github.com/user-attachments/assets/e49e9721-a027-4733-943f-55737e7dd0ee" />
-<img width="689" height="961" alt="Screenshot 2026-02-27 113111" src="https://github.com/user-attachments/assets/88a4893e-7511-4def-8664-e6354fd5ce42" />
-
+<p align="center">
+  <b>"Better Management, Better Healthcare Service."</b><br>
+  Designed & Built for Hospital Excellence • 2026
+</p>
